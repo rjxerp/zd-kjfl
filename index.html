@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html data-page-node-id="CqkNXIc6NRxXrBg9cz38Bu" data-theme="light" lang="zh-CN">
+<head data-page-node-id="rcARZqPHGixjCJqxzdtI2O">
+<script data-page-node-id="tzAUv8fOWubbf7L8RYQMxe" src="/page/page_comm/inject.js"></script>
+  <meta data-page-node-id="J37mbPbh6PAeUhydoyUNTx" charset="UTF-8">
+  <meta data-page-node-id="GN7ig9RyfDOqTw7gQShJHO" content="width=device-width, initial-scale=1" name="viewport">
+  <title data-page-node-id="jkosu0JL7sYsow1j0RvlmJ" data-pnid-children="xq9Eopwpb3lqjG1bZ05lAw">会计分录生成器 · Web 版（生成会计分录-Rjxerp）</title>
+  <link data-page-node-id="Ja6fNgfed9pWI4uL2J4QiE" href="styles.css" rel="stylesheet">
+</head>
+<body data-page-node-id="eVINV5v2ubNstwnlBVoVMM">
+  <header data-page-node-id="9KOaQ0dqheSwmL5fLuf0nb" class="topbar">
+    <div data-page-node-id="FH0us8IOlSseEFq0v3zhXt" class="brand">
+      <div data-page-node-id="nZnKf7CkFDoBY5FkUuQMn2" class="brand-mark"><!--pnid:o25Kev2W8WzjXDCFHRHkY8-->分</div>
+      <div data-page-node-id="QWtUXFdc1PpIxWQjEsSRuv">
+        <h1 data-page-node-id="Q6Zeqq4d90YjulNUEjJyi2"><!--pnid:RUfRMHRMUVJnPgICd45BiK-->会计分录生成器 · Web 版</h1>
+        <p data-page-node-id="0SoNu1NASuWce2Izc3GALN"><!--pnid:H9IMy2bGO6jiqxujQ4lTzy-->生成会计分录-Rjxerp · 主体闸门 → 金额校验 → 科目明细匹配与政策闸门 → 输出契约自检</p>
+      </div>
+    </div>
+    <div data-page-node-id="oX4Ch7JZ55XuM66YFORI0x" class="top-actions">
+      <span data-page-node-id="KTiHl5q7Y2ofHqLvHB8FGj" class="badge ok" id="privacyBadge"><!--pnid:ieMwZ35v6WKRR7HTzvPpGT-->● 本地离线运行，账务数据不上传</span>
+      <button data-page-node-id="3Wex95fSCiX5D2xiw44wWc" class="btn sm" id="btnTheme"><!--pnid:VLZdMPULRShPv3rFmDnYpm-->切换深色</button>
+      <button data-page-node-id="iRfpIDupyyFC7Xk8ZE63kr" class="btn sm" id="btnSettings"><!--pnid:Sd5zoNpTCDWI1xDmFMyqFp-->设置 / 政策</button>
+      <button data-page-node-id="ptKpitJRimPK31Wgy86pmA" class="btn sm" id="btnClearAll"><!--pnid:Pbb1AcjnInezaD0y5wY8jE-->清空</button>
+    </div>
+  </header>
+
+  <main data-page-node-id="KSr3XWAvf8vh4TiZxq90Ia" class="layout">
+    <!--pnid:5OR5dfjQRp18EU7Q1i6OlC--><!-- 左侧：输入 -->
+    <section data-page-node-id="RqHZWOtquresgBDiMP7HJf">
+      <div data-page-node-id="2vOVj1LmsCzwL3oy4y8PeK" class="card">
+        <h2 data-page-node-id="qwXGdkV2jTTAoBeG7ANK3M"><!--pnid:ibwgTQAdLz6MOs3GobQYs6-->主体与结算快捷项 <span data-page-node-id="8vWHcVHUniknd6PO0HFmrh" class="hint"><!--pnid:09MBEI8k8f3Axr8mX3dMp4-->作用于本次生成</span></h2>
+        <div data-page-node-id="lrY15aEqsDn8IVQNFvXn3F" class="quickbar">
+          <div data-page-node-id="MqXxcnuLYIG6IfC2of0T5q" class="field">
+            <label data-page-node-id="0OmcdoledOv6cIt7QqBEtq" for="subjectChoice"><!--pnid:xaABCbuFo0Vm4s8SZK1YmB-->做账主体</label>
+            <select data-page-node-id="IGs8YXjn4JFYMOObB0N4Ni" id="subjectChoice">
+              <option data-page-node-id="TMXnIDCiwV49yzZfsVEG7k" value="auto"><!--pnid:BaRKGfZ4vYlzqBo7or3LuN-->按配置本企业 / 上下文判定</option>
+              <option data-page-node-id="kEcnMMeCq72KRF1zjk7Z3E" value="own"><!--pnid:nbLF1GybB8l77PvqjZh8eo-->本公司入账</option>
+              <option data-page-node-id="lxP1aqtKehe42SQkygtRIH" value="buyer"><!--pnid:9hO6SjRV3pDkxf6h6b0dMG-->票据购买方</option>
+              <option data-page-node-id="H2u6KiDt03YjN0VW8iSTke" value="seller"><!--pnid:yEZer76UHSBftCQfpsx1A2-->票据销售方</option>
+              <option data-page-node-id="PY4yEKHso0TMk6zkOzWSPy" value="custom"><!--pnid:PjqSwhYWI7rO1nz85YHeeG-->自定义主体</option>
+            </select>
+          </div>
+          <div data-page-node-id="nJCqsERy5SImkuRMholut7" class="field">
+            <label data-page-node-id="YhayfDlxDOGJYy4kQOqD7y" for="customSubject"><!--pnid:WOb2mhHn98WxgbQM3uySOI-->自定义主体名称</label>
+            <input data-page-node-id="LKw7B2UYixJFKOSurhTiqd" id="customSubject" placeholder="仅在上方选「自定义主体」时生效">
+          </div>
+          <div data-page-node-id="P6s5FMYhuo7mQPG5PprQ1X" class="field">
+            <label data-page-node-id="suXqtSYeivLCySOdowPObK" for="payment"><!--pnid:RyYI0QNeW5CiF2sXqmivNi-->款项收付方式</label>
+            <select data-page-node-id="9n2nlxTPE76K5QrcDnv2XF" id="payment">
+              <option data-page-node-id="rXBffoIW8GjOht8R2WtrR9" value><!--pnid:y3nUD1Zgi27LoP6tezAvZf-->未说明（由描述/票据判断）</option>
+              <option data-page-node-id="CR7rwKjWtvux7dQAd5NpWC" value="现金"><!--pnid:IHPcGXp2vT7guD6kKuCxTY-->现金</option>
+              <option data-page-node-id="pfLW21nIXRhKpYCtPwabtJ" value="银行"><!--pnid:pOgRUg6eaUmR5qvvEbSXHF-->银行</option>
+              <option data-page-node-id="g5CQRsPFEXyV7dDlGtxrG4" value="挂账"><!--pnid:5VoDgJKpl0VjtkE07F2JYN-->挂账（应收 / 应付）</option>
+            </select>
+          </div>
+          <div data-page-node-id="JUU0lFUg3YvhvfkhDCsexe" class="field">
+            <label data-page-node-id="i6LruNz35m1KOOUubevSxa" for="bankDetail"><!--pnid:pDhllY3tYeKm5hn9KgDykc-->银行明细（可选）</label>
+            <input data-page-node-id="aWpcnWYKMwCGY1346UF41P" id="bankDetail" placeholder="如 工行0306；银行收付时必填，留空将提示补充">
+          </div>
+        </div>
+      </div>
+
+      <div data-page-node-id="MGQWyv1CaQyOn614rUNTVg" class="card">
+        <div data-page-node-id="osq3TQMeMXSKFuAtoOpVPc" class="tabs">
+          <button data-page-node-id="WmSDYLAwFCnRyJCjAcroR7" class="tab active" data-tab="text"><!--pnid:fVToyvP3M071imUmyj5EkM-->文字业务描述</button>
+          <button data-page-node-id="U9ICP21b6YHD0W9TLx0ZI3" class="tab" data-tab="invoice"><!--pnid:Odd7pRaMd6RbxIghvfGIjg-->票据识别 / 录入</button>
+        </div>
+
+        <!--pnid:cwZVVHv2ObA9hvVTjT4zkx--><!-- 文字业务 -->
+        <div data-page-node-id="rbscR1mOPq3dC6912jQKSz" id="tab-text">
+          <div data-page-node-id="duhZkejD4m4R9fauQSj6eX" class="field">
+            <label data-page-node-id="iCJTwuibtz3Ha3x7CmnZ5P" for="bizText"><!--pnid:JafZJG0S2dCOIJCe2E4myQ-->业务描述</label>
+            <textarea data-page-node-id="QK1fccWrD4jsOz7p841TXF" class="large" id="bizText" placeholder="例如：从工行0306账户取现金1000元作备用金&#10;或：报销差旅费，机票1200.00元、住宿费800.00元，以现金支付"></textarea>
+          </div>
+          <div data-page-node-id="t8m8FAKC2sEGRD2Pmtpt1H" class="chips" id="exampleChips"></div>
+          <div data-page-node-id="6mnUIn5JYi1fVTic0Earop" class="row-actions">
+            <button data-page-node-id="15a5uiJGy4CIf47JsrmjiR" class="btn primary" id="btnGenText"><!--pnid:c8fXiXiaPaXL5TqTY4zpYA-->生成分录</button>
+            <button data-page-node-id="BggaLc1eFpezMlBWMhqPTB" class="btn" id="btnFillTelecom"><!--pnid:z44BPAQQOuoAYVlc7XXn4z-->填入电信发票示例</button>
+            <span data-page-node-id="IKgURcTH5HKxPw65DUBl8F" class="hint"><!--pnid:sKJkyFTlIVi9zKQrTh2hBF-->信息不足时只输出一行「需补充：…」，不猜测金额、科目、明细或借贷方向</span>
+          </div>
+        </div>
+
+        <!--pnid:ycfQm73WX0Y0FaSEauztka--><!-- 票据录入 -->
+        <div data-page-node-id="9jFChKISEZsubATcG0fqMx" id="tab-invoice" style="display:none">
+          <h3 data-page-node-id="RkTq9deNHgLUdmLi2CLBDQ"><!--pnid:KiVBlZwAzFbjBHoASKvuFG-->第一步：粘贴票据识别文本 / 本地文件（可选）</h3>
+          <div data-page-node-id="1vGwYCSLiEeRuwCI9qrczw" class="field">
+            <label data-page-node-id="sPqskametdtr3JGLnQX8ug" for="rawInvoiceText"><!--pnid:RptRhUe2RaKnJRpJghdXnX-->粘贴 PDF / 图片识别后的文字，点击「识别并填入」自动填充下方字段</label>
+            <textarea data-page-node-id="cpPC2URlOLmsZWy4auS50n" class="ocr-text" id="rawInvoiceText" placeholder="可直接粘贴电子发票的文字内容，例如：湖南增值税电子普通发票、价税合计、不含税金额、税额、购买方、销售方等" spellcheck="false" wrap="off"></textarea>
+          </div>
+          <div data-page-node-id="fgiPo48oTgqoh9XOPnjvah" class="upload-zone" style="margin-top:10px">
+            <input data-page-node-id="RVaQce2sAr5FS9GEFc2c1h" accept="image/*,.pdf" id="invoiceFile" type="file">
+            <img data-page-node-id="tkGCDMYOFRhds5pqDugmMw" alt="本地图片预览" class="preview-img" id="imgPreview" style="display:none">
+            <span data-page-node-id="r9zuoXCHkqVOp4Ht1fbzEJ" class="hint" id="fileInfo"><!--pnid:cajS9B8Be5YtR74fx17Cth-->选择图片或 Ctrl+V 粘贴截图；文件仅在本地浏览器内读取，不会自动上传。</span>
+            <button data-page-node-id="atQwusg4V0wDXjIQah4qhg" class="btn sm" disabled id="btnLocalOcr"><!--pnid:GDAcsRAJOVHApJNbaUXcj2-->本地 OCR 识别（需在设置中启用）</button>
+            <button data-page-node-id="gYpa2bVa4smU1jRWHt8Pv8" class="btn sm" id="btnCancelOcr" style="display:none"><!--pnid:74tULdCiriBxBlliiCa1uR-->取消识别</button>
+          </div>
+          <div data-page-node-id="OVUQNFV8Kwdgx5h2MrDO3B" class="ocr-opts">
+            <label data-page-node-id="VFTEFo3dvL7UsyBZctQu7d" class="switch-row" for="ocrEnhance">
+              <input data-page-node-id="1degnMEjdyU3grUwQYpVEp" checked id="ocrEnhance" type="checkbox">
+              <span data-page-node-id="WNbmrk0K83jJkVmipEElOk"><strong data-page-node-id="gvDPv15ovRro6fbKVH6pMq"><!--pnid:n5znO3U33039nJ7rccFMZJ-->OCR 增强</strong><!--pnid:V2yP8plrDYxgb1QhI4p2ZN-->：纠偏 · 去红章 / 压暗底纹 · 光照归一 · 锐化去噪 · 版面重建（关闭则直接识别原图，便于对照）</span>
+            </label>
+          </div>
+          <div data-page-node-id="W2m8O4zUvSanMcIqiI4Ujs" class="ocr-panel" id="ocrPanel" style="display:none">
+            <div data-page-node-id="lU1B6esu3SyOMnEgt897MG" class="ocr-meta" id="ocrMeta"></div>
+            <div data-page-node-id="0YdtAZ0a87wT1ghVJmE2T7" class="ocr-preview" id="ocrPreview"></div>
+          </div>
+          <div data-page-node-id="n0stYooJpX4B5nmSNs5hBp" class="row-actions">
+            <button data-page-node-id="7Inzk5YzBzYjBRga22JnwI" class="btn sm" id="btnParseText"><!--pnid:1zzVebXYNv2dvLdX5BH3Z2-->识别并填入</button>
+            <button data-page-node-id="1sHxyE3pzlrXv5bjMXR5VQ" class="btn sm" id="btnAiParse" style="display:none"><!--pnid:ZsfFfNH1ANQyfaZoI0kPwI-->调用外部 AI 提取字段</button>
+            <label data-page-node-id="LGiDPRnLbtn4KTj3FEmYya" class="switch-row" id="aiConsentWrap" style="display:none; font-size:12px">
+              <input data-page-node-id="ay43bXtRohzGRclpQOFlvi" id="aiConsent" type="checkbox"><!--pnid:DTDGYBwapa8Ljq28y3Q3rE--> 我确认允许将本次票据文本发送至上述外部接口
+            </label>
+          </div>
+
+          <div data-page-node-id="j7GT37HenCFjE9gsh6ZMQq" class="sep"></div>
+          <h3 data-page-node-id="C2mKNAA1Mfw2JnRHs92U4p"><!--pnid:c91KI2VESGwrk1Gf9bHRpp-->第二步：核对票据字段（金额以票面为准）</h3>
+          <div data-page-node-id="dcd0jwNxoxyTxjYEDhC6Wq" class="field-grid">
+            <div data-page-node-id="98QkgG5YbwCahVkueQQzKY" class="field">
+              <label data-page-node-id="Chf7AVvWq8Eahv58tNDRNb" for="docType"><!--pnid:vuuHYhm5YTFucR96U6jjTv-->票据类型 *</label>
+              <select data-page-node-id="SgbGRJYWa048JHexviNaL5" id="docType">
+                <option data-page-node-id="csvOx8qyyWYr3aLVBpTlf0" value><!--pnid:rLZ0CbuquRqoCZ9dC1erKb-->请选择</option>
+                <option data-page-node-id="CvHS5kQaiJGpLX2MWWICYq" value="增值税电子普通发票"><!--pnid:6MGGga1jEVHh46JSmoTMO5-->增值税电子普通发票</option>
+                <option data-page-node-id="eyqdNCcD67EryMrBuPsQYK" value="增值税普通发票"><!--pnid:dj55kG0fhKP48TuisUfwKr-->增值税普通发票</option>
+                <option data-page-node-id="Vl5eglQYgaONiCPEysspBX" value="增值税专用发票"><!--pnid:bwg7z6qVTZGAZqQnQs29H7-->增值税专用发票</option>
+                <option data-page-node-id="17S7D9Fi0lCTZtJ8xdmtx0" value="收据"><!--pnid:LvJKvggqHrP94NGOtu5D8c-->收据</option>
+                <option data-page-node-id="VAkCq7wFfnbdmm19QAMhtk" value="银行回单"><!--pnid:6milX0P2Hjqn4ltAXYC0Zs-->银行回单</option>
+                <option data-page-node-id="TejOdq6bj3o6Ol2c7pF2rE" value="费用报销单"><!--pnid:CsggfdtIZkZ91pRkT3f1Sx-->费用报销单</option>
+              </select>
+            </div>
+            <div data-page-node-id="xsNZRpiY82NmOhC4PnQZxP" class="field"><label data-page-node-id="G59IHTtDsNjfFD4vAiisdt" for="invoiceNo"><!--pnid:2skIUIVuOGXyz7Zjv2zrVK-->发票号码</label><input data-page-node-id="sJPSH0crvkkHI5fLRf3tK7" id="invoiceNo" placeholder="票面号码"></div>
+            <div data-page-node-id="ztygwrRwxODqG1xhxOM0Vq" class="field"><label data-page-node-id="xYHFBMPrlki5BLqCvK1P0F" for="invoiceDate"><!--pnid:AgBQqp8CdMSUeq26d0D36x-->开票日期</label><input data-page-node-id="N2zYuYN7TrUllmt0Vyu5vy" id="invoiceDate" placeholder="YYYY-MM-DD"></div>
+            <div data-page-node-id="rYefGqSDoCYucY4Yv5dYHq" class="field"><label data-page-node-id="KX8TPAY10gtbUAKa9N9xoG" for="buyer"><!--pnid:xJ8GFoDy5g2p7amFU0DDMW-->购买方</label><input data-page-node-id="20hGa7UrAyXVPXNJkvah0U" id="buyer" placeholder="票面购买方名称"></div>
+            <div data-page-node-id="SHfVYKFFSCycNaMhZCLATl" class="field"><label data-page-node-id="pQz911wGuirG4Ajo7XTUU6" for="seller"><!--pnid:U3VwcnDFO4hJHIaqxtpZQe-->销售方</label><input data-page-node-id="6Tyaa9TMF6TSTVwr3rEq08" id="seller" placeholder="票面销售方名称"></div>
+            <div data-page-node-id="z7j1YVyjhTNm3x3FIHnOPT" class="field"><label data-page-node-id="WqrUuHiHbaweglPDFkr4Pf" for="amountExTax"><!--pnid:PyOQrjBx9gdkCPGZRR3DOP-->不含税金额</label><input data-page-node-id="i7gyzLDiAzFo8zsd9bPsIP" id="amountExTax" inputmode="decimal" placeholder="如 120.24"></div>
+            <div data-page-node-id="M3pYMz3Bn1EVl4l8L5CWQ7" class="field"><label data-page-node-id="LxPjrvODmBrLLYSL1tq3Br" for="tax"><!--pnid:o8Z9HQVYDZejqKFRbAN2Za-->税额</label><input data-page-node-id="g1uqizmvASma23rLIA6dqu" id="tax" inputmode="decimal" placeholder="如 10.76"></div>
+            <div data-page-node-id="dWQSCZcMT9zSLz10QhQuB6" class="field"><label data-page-node-id="xe8ghF1nqJxPfAqqoH23wD" for="total"><!--pnid:IoD8FSJJTUnBmNKpzApACC-->价税合计 *</label><input data-page-node-id="tbWydkW2iK15aa6cPcb1eR" id="total" inputmode="decimal" placeholder="如 131.00"></div>
+            <div data-page-node-id="PY0WY4EcNm8Gx6FRgHK1Eu" class="field"><label data-page-node-id="V01JXIlLofFCBM7evsb9vv" for="purpose"><!--pnid:crPbVq0JZBm0gQXgZUan4u-->业务用途</label><input data-page-node-id="spfJJLf5CX01SUC6X9RwTt" id="purpose" placeholder="如 基础及增值电信服务费"></div>
+            <div data-page-node-id="wv4AY8SSmeaBSGroRUCbOT" class="field"><label data-page-node-id="klUwNpO69coX18KziM0W0D" for="expenseAccount"><!--pnid:ULz2LEkDPoXc0TaIyAOLqA-->借方费用 / 资产科目</label><input data-page-node-id="Gp7M06nXlfuZzfD8ojw8yu" id="expenseAccount" placeholder="可填总账（如 管理费用）或总账-明细（如 管理费用-办公费），须在科目表中存在"></div>
+            <div data-page-node-id="1CCyRZHmKMeGThU1kFIiZD" class="field span2"><label data-page-node-id="XJFTnIhOcWQBVTuznvDPYg" for="remark"><!--pnid:RxfMmNiC7Z1SG6ICUmwNtG-->备注（含帐期、本次缴费等信息）</label><input data-page-node-id="d1OeNIRmcm4kzc27Pkvf9w" id="remark" placeholder="如 合同号：0112106180 帐期：202110，本次缴费0.00"></div>
+          </div>
+          <div data-page-node-id="A0RrBBc0uCdHXYR7kh137z" class="amount-check" id="amountCheck"><!--pnid:IEvDCp9f3bCktZpfFIhfjz-->填入金额后自动校验「不含税金额 + 税额 = 价税合计」</div>
+          <div data-page-node-id="zZNxtOdZqZ7JIDEVAper40" id="itemsWrap" style="display:none">
+            <table data-page-node-id="1eWxh80p6PJZRd6M8cPU6V" class="mini">
+              <thead data-page-node-id="ZfbqA4UWOBNEckLmIZDYXT"><tr data-page-node-id="WSQJh4kp8upouoqx1sejkn"><th data-page-node-id="AWChNZ82o6RdlHYbOfkV5W"><!--pnid:CFAEKUdyts3VRfznUfzoOh-->项目</th><th data-page-node-id="PCW8ypwoWG4KJAk5VHLha7"><!--pnid:IXwvOpxGy0jP52VVtkORIT-->金额</th><th data-page-node-id="8Bxk2PFAMLPyNpO867gYqF"><!--pnid:Hv5zOJFuFh1wyUskOx9Uim-->税率</th><th data-page-node-id="yyQ9FimCZyRuzHCIsZvflA"><!--pnid:TQstIe94yrt78fdaxTx1aY-->税额</th></tr></thead>
+              <tbody data-page-node-id="cKIPnwVvdJwASC9K0jc9iI" id="itemsBody"></tbody>
+            </table>
+          </div>
+          <div data-page-node-id="Lweuw6Y6HdEWnOHmTcT1P6" class="row-actions">
+            <button data-page-node-id="sgW4isDlZrmJzmTJ0zRVPe" class="btn primary" id="btnGenInvoice"><!--pnid:UHBdAErLAIaqbH55CLGF4Q-->生成该票据分录</button>
+            <button data-page-node-id="z8asM2JLc1iAE7PmBRjUrU" class="btn" id="btnAddQueue"><!--pnid:0yezRI8xV38KSnRze2u0td-->加入票据队列</button>
+            <button data-page-node-id="N661HWoqlFaXpwhiEldDdd" class="btn" id="btnClearInvoice"><!--pnid:Bjc9T2K5Ogu6rJqePWfQfE-->清空票据表单</button>
+          </div>
+        </div>
+
+        <div data-page-node-id="RBZyM5yclRMlGW1zcXFtPV" class="sep"></div>
+        <h3 data-page-node-id="9e4aVBJO73NH9EybUI3hnl"><!--pnid:HS0NQPjRKRstam3rml3IHp-->票据队列 <span data-page-node-id="gfQUt6MTMclkmGVVUwhcnE" class="hint"><!--pnid:Z5cfu9sNm8HRaFhf13faSJ-->多张发票逐笔生成，各自独立输出</span></h3>
+        <div data-page-node-id="0b9MXxf6x48CQaX5EU37Yg" id="queueList"><span data-page-node-id="IvlGBd6s4fJ1GoSTqJ79Cj" class="hint"><!--pnid:KUsiC10APfSFcns5OCX9jX-->暂无队列票据。</span></div>
+        <div data-page-node-id="Y0cbnFBFsM739EcDTDA7m6" class="row-actions">
+          <button data-page-node-id="9UxL9OgA8eECpe9kpLS2z3" class="btn sm" disabled id="btnGenQueue"><!--pnid:vzXdSacCJgooNLael6Ucut-->生成队列全部分录</button>
+          <button data-page-node-id="s4DAtYzNBd7RCHBhbGCqC8" class="btn sm" disabled id="btnClearQueue"><!--pnid:tHhY93rZHGPIkrJKH500vO-->清空队列</button>
+        </div>
+      </div>
+    </section>
+
+    <!--pnid:gL3KHKCc8c6Cc9HmYeACho--><!-- 右侧：结果 -->
+    <aside data-page-node-id="8JuMiGKqqJ6YrMmyiV06xF" class="sticky">
+      <div data-page-node-id="tuLaDnxLQWEusI7HSHFLXQ" class="card">
+        <h2 data-page-node-id="WyWD65Oaa1bLEdXvU4Uoqm"><!--pnid:FWHTujz3mV00RlCCCQzXVH-->处理结果 <span data-page-node-id="ZXdMwjoTSNrhgiph8fNgkN" class="badge" id="resultBadge"><!--pnid:7EOoajxamKXJmuhca22fka-->待生成</span></h2>
+        <div data-page-node-id="6R5GnQF4jaSk7d3w4MBCBC" class="gates" id="gates">
+          <div data-page-node-id="EoKXRQwGUAjDMfmMqoDaBj" class="gate pending"><div data-page-node-id="hbWUvxx8sYCzKyk7Tc4HiQ" class="g-name"><!--pnid:NoCf6qCiiQn5JxnnXpnifS-->1. 主体闸门 <span data-page-node-id="35dCEY1vbPPXSU5cmclt5E"><!--pnid:y1JUIDIr2bROwq3j12TrkQ-->待处理</span></div><div data-page-node-id="Wfi3TdyNEoGq58HpsLAqor" class="g-desc"><!--pnid:iz0ghWe8W2TdY083ieoi4I-->确认做账主体视角</div></div>
+          <div data-page-node-id="D1uXkJ311dLCsBl12v76fm" class="gate pending"><div data-page-node-id="e0RC4aSJNFNHkDsAREor80" class="g-name"><!--pnid:o9bsYT71xH796U6lZp9CHM-->2. 金额校验 <span data-page-node-id="q9rdTphnFbPEoTh8Z2YyIc"><!--pnid:B5LOsxHbnhF5AslVP2Jl9J-->待处理</span></div><div data-page-node-id="xKN9mU3fZC81UnXMyLO7Xl" class="g-desc"><!--pnid:ivG1vYAQkCQ53jh54NTj8z-->校验含税/不含税/税额口径</div></div>
+          <div data-page-node-id="LjOjFv4YpRt2sXqA8CPOOE" class="gate pending"><div data-page-node-id="kBo2p7tYEUPug2hDyvoKNe" class="g-name"><!--pnid:ZiOmhVWnpzFCBNFZCxwloD-->3. 科目与政策闸门 <span data-page-node-id="cd3unImBT0mQElxvvD2OvC"><!--pnid:8tyAjaKK8LsPtbnx0tJ8DA-->待处理</span></div><div data-page-node-id="CYXqifoECTOtrJrve40EPs" class="g-desc"><!--pnid:hB5MGAUYCubdV3WWWxriAl-->业务实质、核算政策与明细科目匹配</div></div>
+          <div data-page-node-id="5xFkIdQwcvybVPcRyMB9kQ" class="gate pending"><div data-page-node-id="Iv6x7qVAaUQjY0UXyrCf6v" class="g-name"><!--pnid:mQMpp8yjaDFww80hOxlOcC-->4. 输出契约自检 <span data-page-node-id="t7X5qm1l2Azlnat6TBdyot"><!--pnid:6SektGjxcBV0CJu8xKiTz3-->待处理</span></div><div data-page-node-id="SKaDvO1t9Y59BaaywOTIj5" class="g-desc"><!--pnid:c90l4OPMpBqed1ZaG4gDCr-->借贷相等 / 两位小数 / 摘要与匹配依据</div></div>
+        </div>
+
+        <div data-page-node-id="7naQgzZ0UCYaq5V7rFdifN" class="result-box empty" id="resultBox"><!--pnid:yMsgWgIkJeCDJvx4jS5Keh-->点击「生成分录」后，此处仅输出符合输出契约的分录文本或一行「需补充：…」。</div>
+        <p data-page-node-id="FRvLkWytMjFbP1QJxx8Oq4" class="status-line" id="statusLine"><!--pnid:sg95UsUQZlOo9hxWmNodTa-->状态：等待输入</p>
+        <div data-page-node-id="xPJjSmL836ghNRzo7Sykib" class="row-actions">
+          <button data-page-node-id="R9x3C00YI7uLSuoRnot5FJ" class="btn sm primary" disabled id="btnCopy"><!--pnid:rM9RJKeK8dHkRHPhck9sG3-->复制结果</button>
+          <button data-page-node-id="CSvVffyPMejzqY2pPP0waZ" class="btn sm" disabled id="btnExport"><!--pnid:RQB5UjRS4mYecHg519y2ez-->导出 TXT</button>
+          <button data-page-node-id="N5d2hypDaGGHWqiOQCOUsF" class="btn sm" disabled id="btnExportCsv"><!--pnid:ZuzfJ3mpIwiaBA2UTaMuJq-->导出 CSV 凭证明细</button>
+          <button data-page-node-id="JRDamq82J8EmufnARkdXdu" class="btn sm" disabled id="btnExportXlsx"><!--pnid:qdiIr8YxRbOgnQaoKLDuKY-->导出 XLSX 凭证明细</button>
+        </div>
+        <div data-page-node-id="O1JndYFC1od2CVAP0S9lh2" class="fix-panel" id="fixPanel" style="display:none"></div>
+      </div>
+
+      <div data-page-node-id="nBZ3ciXC5GaFHv0IE7KaWP" class="card">
+        <h2 data-page-node-id="V0NUvRqWmXS8yvzlQKkGjL"><!--pnid:wwnpfXorgB6vCzCuM7t6Wr-->本地历史 <span data-page-node-id="ITov15kxMC6V7xPcb1Tb78" class="hint"><!--pnid:aZKCUbmnkilmi2WyyJIrEw-->仅存于本机浏览器</span></h2>
+        <div data-page-node-id="oiBe3I3LstIp58S2ajo6Rf" id="historyList"><span data-page-node-id="W8SeF1okxZuh7E1eZ6ooOd" class="hint"><!--pnid:eVA165xvtrF175z9iENmwV-->暂无历史记录。</span></div>
+        <div data-page-node-id="5JeiGwE4zw36PQDkYsE83T" class="row-actions"><button data-page-node-id="fvj80BdfHdAqoT1nQhAAqP" class="btn sm" id="btnClearHistory"><!--pnid:P1UGSTekBhrhLl2Nz28WS6-->清空历史</button></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer data-page-node-id="zORQc4HVrSDf2UhUfm1REj"><!--pnid:Qn0dnEfOxFe8yphQFAyQCj-->本工具为「生成会计分录-Rjxerp」技能的本地 Web 版实现 · 科目与政策以用户所在企业实际账套为准 · 明细科目按科目表匹配，不输出科目表外科目 · 不引用法规条款编号</footer>
+
+  <!--pnid:4MeO92b6IPo8UVaDgD6a60--><!-- 设置弹窗 -->
+  <div data-page-node-id="TP471kCwrwTCIcpXOQXcNc" class="modal-mask" id="settingsMask">
+    <div data-page-node-id="w3lVW1enhPYbkqCHSGvPm3" class="modal">
+      <div data-page-node-id="yCTEEqTYz2A3R5Er5iNVK6" class="modal-head">
+        <h2 data-page-node-id="XMrVggMZxjTew5FxpQJ0gJ"><!--pnid:6xlO9USwww76AhsHDS0Zvo-->设置与核算政策</h2>
+        <button data-page-node-id="gLo68Og2Lihvy5TrITYC7m" class="btn sm" id="btnCloseSettings"><!--pnid:MydZHZ9i6FPkqYXQBvN4cR-->关闭</button>
+      </div>
+      <div data-page-node-id="Rr4EWDYHtHHVi2QVqOsjne" class="field-grid">
+        <div data-page-node-id="tY1Yv5WXENWvgY29IcaiNh" class="field span2">
+          <label data-page-node-id="wVnOsnnikRmnln4vh2n0hO" for="cfgEntities"><!--pnid:hgF1ylhz8yuXGiUvVhziGf-->本企业主体（多个用逗号分隔）</label>
+          <input data-page-node-id="wKdbWLCMPTyYGNVviCgzzQ" id="cfgEntities" placeholder="邵阳市综合贸易总公司">
+        </div>
+        <div data-page-node-id="il7VzmyicKkQr39u89MN3W" class="field">
+          <label data-page-node-id="XEz2giXkb9icjwmbgvTd0V" for="cfgCash"><!--pnid:hWSmP5xnho0cL7KYqPr1kY-->现金科目名称</label>
+          <select data-page-node-id="QBvhKesun8zcguQHjqWIRn" id="cfgCash"><option data-page-node-id="A6fcatoK03ZjkD44NQo1Ez" value="现金"><!--pnid:grcS9Fv5EIpYiNRF5uwDX9-->现金</option><option data-page-node-id="cc3ly1X6XLORPQwjLfPz41" value="库存现金"><!--pnid:qteCcteUr5Z24PywdrvGUm-->库存现金</option></select>
+        </div>
+        <div data-page-node-id="kWH1ysD2t7hRKFtSjPngSZ" class="field">
+          <label data-page-node-id="FmqoqxIv3seySs7ZNz0MBl" for="cfgBank"><!--pnid:wM1DdE2Mls0mv7vFk1lVf4-->默认银行明细（可选）</label>
+          <input data-page-node-id="h3Tzuegs5iBFQrpZLLMqfv" id="cfgBank" placeholder="银行收付未写明账户时使用；留空将提示补充银行明细">
+        </div>
+        <div data-page-node-id="W8k7la8rl2NCY2CaAXBcQ8" class="field">
+          <label data-page-node-id="sLQ2humn9pWjh1OV5Zea0M" for="cfgRent"><!--pnid:nPMgwzCGJzSkh2O1hGE8Ou-->门面租金收入归类</label>
+          <select data-page-node-id="6JmujuCHODC522JhXJKbQO" id="cfgRent"><option data-page-node-id="iFQ8voVOseTZY6z4JhXMWm" value><!--pnid:YsJ6SZLtgV3newsmoEkY3q-->未确定（触发信息不足）</option><option data-page-node-id="Ldyvgbf1tETfM0BJrNzLXM" value="主营业务收入"><!--pnid:aXpcj9U6XgsRy7XqQ7poml-->主营业务收入</option><option data-page-node-id="MTFBdHmx0Af02swAY6EmaS" value="其他业务收入"><!--pnid:rilKZjRORbcWrVtHKjOeUy-->其他业务收入</option></select>
+        </div>
+        <div data-page-node-id="726CshIjwOVLxDGnFEUzYX" class="field">
+          <label data-page-node-id="PjkpCdlHQoQMfNa0sYqGXo" for="cfgDeposit"><!--pnid:9WQIXePP9vpUudJuv80G0T-->租赁押金科目</label>
+          <select data-page-node-id="nPq8Ofp6WSlKVOGRGfWTqC" id="cfgDeposit"><option data-page-node-id="cGFJ1lmZjv9nxbErYzt8ZH" value><!--pnid:r6yn76hX7BSQnewzQWJYDx-->未确定（触发信息不足）</option><option data-page-node-id="Lu8Jj0aOww9DV4GNObGr0C" value="其他应付款"><!--pnid:IjIVyXhs3HfvmZbYbQxFO4-->其他应付款</option><option data-page-node-id="sCNkHXC5U0qiPsVKwDP8Cb" value="预收账款"><!--pnid:SCqg7o8CnoiTHyptkyjgZN-->预收账款</option></select>
+        </div>
+        <div data-page-node-id="ITlDXhJQpLP332UHFcPmZ1" class="field">
+          <label data-page-node-id="0QHC1s1wNa2AN1AKxI8VoO" for="cfgUtility"><!--pnid:S4cvhx50lbmFDMDJfjBvIM-->租户水电口径</label>
+          <select data-page-node-id="J9FPVSPxoeo2pXCj3hgq8W" id="cfgUtility"><option data-page-node-id="bHb0yt6YYJCQUOlaJsn01K" value><!--pnid:vcWkdB3KI9wFzMEpbQZTR8-->未确定（触发信息不足）</option><option data-page-node-id="MCKI2ysramIEZEY4ZVVJKJ" value="公司自用"><!--pnid:TVS8rAydzj2WbQ0C5zhMAw-->公司自用</option><option data-page-node-id="tQmdjJVLwBM38BOD5jAOBf" value="代收代付"><!--pnid:NZ2tnjwLQzIM1jCe3S0ekZ-->代收代付</option></select>
+        </div>
+        <div data-page-node-id="Zt4GJ9pX5RX1GMWSK2z4Yi" class="field">
+          <label data-page-node-id="Iw61vBAyWa20i0iyn6qIUP" for="cfgRepair"><!--pnid:4OBfXnHJmH2boi7tgVs1d8-->大额修缮资本化标准</label>
+          <select data-page-node-id="V2lVhFAhzbEtDOX81WGtqg" id="cfgRepair"><option data-page-node-id="CRgc2BvFCV5NUwZbB8Diiv" value><!--pnid:rm7FiA103aCANpkagIYEwg-->未确定（触发信息不足）</option><option data-page-node-id="sYF81WqgGi2zzWAXo3shR3" value="费用化"><!--pnid:HbagRBrjOYLPDVMgE7qXFZ-->费用化</option><option data-page-node-id="DxccyIGlKPdcCsv30LaOHk" value="资本化"><!--pnid:a3rLjJ5uqMhPiupdbRolGS-->资本化</option></select>
+        </div>
+        <div data-page-node-id="kbmpnGjy5jAHRQyqLM4ZAy" class="field span2">
+          <label data-page-node-id="5c2ESo84yS9lSCftuObSvP" for="cfgChart"><!--pnid:jblaHPYZgTFLtoJERpQW4x-->科目表（JSON：总账、明细、科目编码与匹配关键词；编码规则：一级 4 位 + 明细每级 2 位，如 6602.01）</label>
+          <textarea data-page-node-id="IcYy71ltByIIbziGAREZP2" class="large" id="cfgChart" placeholder="按本单位账套科目表维护" spellcheck="false" style="min-height:190px"></textarea>
+          <span data-page-node-id="izOm5jKSZ5ApCrGigO26rC" class="hint"><!--pnid:MjpiE8Q4aqQeSNuKl5pHBl-->输出的明细科目必须存在于本表；编码不符合「总账编码.两位明细码」规则或名称重复时无法保存。修改后建议先点「导出设置 JSON」备份。</span>
+        </div>
+      </div>
+      <div data-page-node-id="ITJsXH7k7iwRwVmYV29kww" class="sep"></div>
+      <h3 data-page-node-id="Ck04HepAiwe3OQywiOGhaN"><!--pnid:acBCYwu0NlHtILug9hLCyx-->可选外部接入（默认启用；外部 AI 每次发送前须勾选确认）</h3>
+      <div data-page-node-id="b5wtT5dnDootR9xrGG0t7l" class="field-grid">
+        <div data-page-node-id="N3oKg7CWlXSpZm38u4tszX" class="field span2">
+          <div data-page-node-id="Uo1U57td5bC9E2W6j4sGWd" class="switch-row">
+            <input data-page-node-id="9CStvdW3M4hNnHWKuPsTYt" id="cfgAiEnabled" type="checkbox"> <strong data-page-node-id="4BGqjKELMSbkOPR3BoG2t8"><!--pnid:BdeARHE538j4p1YAQarBcf-->启用外部 AI 字段提取</strong>
+            <span data-page-node-id="fvjxW3blWMZDWnNW3JiQXn" class="hint"><!--pnid:miQb9QYzHZPMhEuK7Kzvwq-->仅用于把原始票据文字提取成结构化字段，分录仍由本地四道闸门生成</span>
+          </div>
+        </div>
+        <div data-page-node-id="HGV0NKhb19KC7QmjkAJxEY" class="field"><label data-page-node-id="WxuVALOCossqsS3PaNnY56" for="cfgAiBase"><!--pnid:mL27DGfth5UexwKlfKqHbU-->API Base URL（OpenAI 兼容）</label><input data-page-node-id="ZnTAg8BXgC4CJptWHycZ6l" id="cfgAiBase" placeholder="https://api.example.com/v1"></div>
+        <div data-page-node-id="RGTrFg7ym278HVr0hwSUHP" class="field"><label data-page-node-id="gYQmtCENM8sVn1mqKTSiuH" for="cfgAiModel"><!--pnid:aetp4YuaB2OMwdyhqsptg2-->模型名</label><input data-page-node-id="PvoLjcUThZms1sNVCByKhW" id="cfgAiModel" placeholder="如 deepseek-chat"></div>
+        <div data-page-node-id="vCvjsgbGX0p9UzGHFtHopl" class="field span2"><label data-page-node-id="gQND9bQRGeM7oBxfplZojC" for="cfgAiKey"><!--pnid:0SipDjZC8ZlsRga4nCGY9Y-->API Key（仅保存在本机浏览器 localStorage）</label><input data-page-node-id="3FSOVKyZ405GqH8IiTXOk9" id="cfgAiKey" placeholder="留空则不发送 Authorization 头" type="password"></div>
+        <div data-page-node-id="pCPJzUbD44fxwOj34k1WSa" class="field span2">
+          <div data-page-node-id="9y0pvaynq8BxkqbcRZi1OY" class="switch-row">
+            <input data-page-node-id="Te3Wvukh7G0r7BduI6genH" id="cfgOcrEnabled" type="checkbox"> <strong data-page-node-id="5ZZTsibWhTB5YJO3R112j3"><!--pnid:WnJQjLx3jX0lyrxSaVjzps-->启用浏览器本地离线 OCR（Tesseract.js，脚本与中英文字库已内置于 vendor/，图片仅本地识别不上传）</strong>
+          </div>
+        </div>
+        <div data-page-node-id="vuUBpxJia5iRYZrEadwg4E" class="field">
+          <label data-page-node-id="VTrcpmAVyiIDVPPYN9FXfT" for="cfgOcrLang"><!--pnid:Spwdtl5Aqghlp8rjILAoYc-->OCR 识别语言包</label>
+          <select data-page-node-id="OvtEsT36HKIfF7gKxRsNBF" id="cfgOcrLang">
+            <option data-page-node-id="jpp3EbA3M9rSkmNXDQDQ4p" value="chi_sim+eng"><!--pnid:qdNl5xp6ATsz6SM1FKPOGI-->中文简体 + 英文（推荐，票据常用）</option>
+            <option data-page-node-id="dOouP3w7hClUd1nTiR74bK" value="chi_sim"><!--pnid:1ThGyseWhc4cLstufIiY1R-->仅中文简体</option>
+            <option data-page-node-id="qnbPVIHv2gNdqDw3L8yUNv" value="eng"><!--pnid:HQVfqtmxvZpvAmY2CJw63n-->仅英文 / 数字</option>
+          </select>
+        </div>
+      </div>
+      <div data-page-node-id="sr8QR9K2mTJxD8srgCDjKR" class="note-box"><!--pnid:GLQXCGTzkSkJWphRFmo6Gs-->
+        隐私提示：本地规则引擎与离线 OCR 全程在本机运行，不上传任何票据或账务数据。外部 AI 字段提取默认开启，但未填接口地址与模型、或未逐次勾选「我确认允许发送」时不会对外发送；合同、账务资料与客户名单请谨慎使用外部接口。
+      </div>
+      <div data-page-node-id="xYngAE7MY5RCm15Q5Hi1NN" class="row-actions">
+        <button data-page-node-id="NyhbbVpgvGNQecF1A5zZua" class="btn primary" id="btnSaveSettings"><!--pnid:8NiwsniRBLMsOYBSpcHLCN-->保存设置</button>
+        <button data-page-node-id="y19DUsGojtpIYkTSaAxSIU" class="btn" id="btnResetSettings"><!--pnid:mDSEf33WYdKlys9NwIwzUl-->恢复默认</button>
+        <button data-page-node-id="AYHMFanMEEMwNEBL1xZxSh" class="btn" id="btnExportCfg"><!--pnid:XQTNnMH81AkK2oFnzvM0Ee-->导出设置 JSON</button>
+        <button data-page-node-id="2gS2oRLfOYVi0NtuFAfWD6" class="btn" id="btnImportCfg"><!--pnid:RqE3mKlfH0nH2038OK54QV-->导入设置 JSON</button>
+        <input data-page-node-id="MwF9KoeE4Nc0G84a87Q47g" accept=".json,application/json" id="cfgFile" type="file" style="display:none">
+      </div>
+      <p data-page-node-id="dVQW95FTMfh08PGdOBgZKj" class="hint"><!--pnid:f4s6N0NMyjxKrx6KCbL9kZ-->导出设置不含 API Key（避免密钥随文件外传）；导入时若文件内含 API Key 则覆盖，不含则保留本机原值。</p>
+    </div>
+  </div>
+
+  <div data-page-node-id="uJrbRtuQZF5uHy5cfwoBMr" class="toast" id="toast"></div>
+  <script data-page-node-id="HycWuYMOSMQ0Ph08IjMIUZ" src="ocr.js"></script>
+  <script data-page-node-id="8xcm9LRvP4THwKtGydUkQS" src="app.js"></script>
+  <script data-page-node-id="CK8UO0WYVGJyFpxO6Tvpou" src="ui.js"></script>
+</body>
+</html>
