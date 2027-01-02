@@ -1,0 +1,4 @@
+* text=auto
+*.bat -text
+*.wasm binary
+*.traineddata binary
